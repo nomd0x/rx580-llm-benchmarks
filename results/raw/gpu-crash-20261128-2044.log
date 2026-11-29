@@ -1,0 +1,47 @@
+# Kernel log — second 64K attempt (probe: -ncmoe 6 -ub 256)
+# Captured from journalctl -b 0bf8611e, window 2026-11-28 20:40-20:44:44 EST
+# Run: results/raw/ctx65536-stock-probe-20261128-204045-server.log (reached 40 448/65 407 tokens, 62%)
+
+Nov 28 20:44:39 main-pc kernel: amdgpu 0000:01:00.0: 
+Nov 28 20:44:40 main-pc kernel: amdgpu 0000:01:00.0: 
+Nov 28 20:44:40 main-pc kernel: amdgpu 0000:01:00.0: 
+Nov 28 20:44:41 main-pc kernel: amdgpu 0000:01:00.0: 
+Nov 28 20:44:41 main-pc kernel: amdgpu 0000:01:00.0: Dumping IP State
+Nov 28 20:44:41 main-pc kernel: amdgpu 0000:01:00.0: Dumping IP State Completed
+Nov 28 20:44:41 main-pc kernel: amdgpu 0000:01:00.0: [drm] AMDGPU device coredump file has been created
+Nov 28 20:44:41 main-pc kernel: amdgpu 0000:01:00.0: [drm] Check your /sys/class/drm/card1/device/devcoredump/data
+Nov 28 20:44:41 main-pc kernel: amdgpu 0000:01:00.0: ring gfx timeout, signaled seq=427791, emitted seq=427793
+Nov 28 20:44:41 main-pc kernel: amdgpu 0000:01:00.0:  Process llama-server pid 7490 thread llama-server pid 7490
+Nov 28 20:44:41 main-pc kernel: amdgpu 0000:01:00.0: GPU reset begin!. Source:  1
+Nov 28 20:44:41 main-pc kernel: amdgpu 0000:01:00.0: device lost from bus!
+Nov 28 20:44:41 main-pc kernel: amdgpu 0000:01:00.0: GPU reset end with ret = -19
+Nov 28 20:44:41 main-pc kernel: amdgpu 0000:01:00.0: GPU Recovery Failed: -19
+Nov 28 20:44:41 main-pc kernel: amdgpu 0000:01:00.0: 
+Nov 28 20:44:42 main-pc kernel: amdgpu 0000:01:00.0: 
+Nov 28 20:44:42 main-pc kernel: amdgpu 0000:01:00.0: 
+Nov 28 20:44:42 main-pc kernel: amdgpu 0000:01:00.0: 
+Nov 28 20:44:42 main-pc kernel: amdgpu 0000:01:00.0: 
+Nov 28 20:44:42 main-pc kernel: amdgpu 0000:01:00.0: 
+Nov 28 20:44:42 main-pc kernel: amdgpu 0000:01:00.0: 
+Nov 28 20:44:42 main-pc kernel: amdgpu 0000:01:00.0: Dumping IP State
+Nov 28 20:44:42 main-pc kernel: amdgpu 0000:01:00.0: Dumping IP State Completed
+Nov 28 20:44:42 main-pc kernel: amdgpu 0000:01:00.0: ring sdma0 timeout, signaled seq=8573, emitted seq=8575
+Nov 28 20:44:42 main-pc kernel: amdgpu 0000:01:00.0: GPU reset begin!. Source:  1
+Nov 28 20:44:42 main-pc kernel: amdgpu 0000:01:00.0: device lost from bus!
+Nov 28 20:44:42 main-pc kernel: amdgpu 0000:01:00.0: GPU reset end with ret = -19
+Nov 28 20:44:42 main-pc kernel: amdgpu 0000:01:00.0: GPU Recovery Failed: -19
+Nov 28 20:44:42 main-pc kernel: amdgpu 0000:01:00.0: 
+Nov 28 20:44:43 main-pc kernel: amdgpu 0000:01:00.0: 
+Nov 28 20:44:43 main-pc kernel: amdgpu 0000:01:00.0: Dumping IP State
+Nov 28 20:44:43 main-pc kernel: amdgpu 0000:01:00.0: Dumping IP State Completed
+Nov 28 20:44:43 main-pc kernel: amdgpu 0000:01:00.0: ring gfx timeout, signaled seq=427791, emitted seq=427793
+Nov 28 20:44:43 main-pc kernel: amdgpu 0000:01:00.0:  Process llama-server pid 7490 thread llama-server pid 7490
+Nov 28 20:44:43 main-pc kernel: amdgpu 0000:01:00.0: GPU reset begin!. Source:  1
+Nov 28 20:44:43 main-pc kernel: amdgpu 0000:01:00.0: device lost from bus!
+Nov 28 20:44:43 main-pc kernel: amdgpu 0000:01:00.0: GPU reset end with ret = -19
+Nov 28 20:44:43 main-pc kernel: amdgpu 0000:01:00.0: GPU Recovery Failed: -19
+Nov 28 20:44:43 main-pc kernel: amdgpu 0000:01:00.0: 
+Nov 28 20:44:44 main-pc kernel: amdgpu 0000:01:00.0: 
+Nov 28 20:44:44 main-pc systemd-logind[901]: Power key pressed short.
+Nov 28 20:44:44 main-pc systemd-logind[901]: System is powering down.
+Nov 28 20:44:44 main-pc kernel: amdgpu 0000:01:00.0: Dumping IP State

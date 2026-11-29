@@ -12,10 +12,10 @@ the failures are all included.
 64 experts / 8 active, 98 304-token vocabulary, sliding-window attention, native context
 131 072.
 
-**Status:** v0.1 (preliminary) · last updated **2026-11-29** · one card, one model, one
+**Status:** v0.2 (preliminary) · last updated **2026-11-29** · one card, one model, one
 backend. The 4K configuration is verified with 5 measured repetitions. The 64K configuration
-is a documented **failure** and has no result. The card never recovered from that failure, so
-the 64K retry is blocked until the host is rebooted.
+is a documented **failure**: three configurations were tried, each hung the GPU and needed a
+power cycle, and none produced a result.
 
 What this measures: end-to-end prompt processing and token generation rates, VRAM/RSS
 footprint, board power and GPU temperature, for those two exact configurations.
@@ -30,11 +30,11 @@ results, multi-slot serving, batching across requests, or any context size besid
 | Workload | Prompt processing | Generation | Verdict |
 |---|---|---|---|
 | **4K chatbot** (3 967 populated) | **374.0 t/s** | **38.3 t/s** | Works well. ~10.6 s to first token. |
-| **64K agent** (65 407 populated) | 293 t/s while it lasted | — | ❌ **GPU hung at 29 % of prefill.** Documented in [Failures](#failed-configurations). |
+| **64K agent** (65 407 populated) | — | — | ❌ **GPU hung on all 3 attempts** (29 %, 62 %, 93 % of prefill). [Failures](#failed-configurations). |
 
 The 64K result is a **failure, not a number**. The card fell off the bus during prompt
-processing and never came back; no generation speed at 64K is claimed, and the retry is
-blocked until the host is rebooted.
+processing on every attempt and only came back after a power cycle; no generation speed at 64K
+is claimed, and no partial prefill rate is presented as a 64K result.
 
 ---
 
@@ -86,10 +86,20 @@ wait for a 4K prompt — usable for chat, not for interactive autocomplete.
 **Context capacity 65 536** · populated **65 407** tokens · generated **128** ·
 1 warm-up + 5 repetitions requested.
 
-The runtime accepted the full context (verified: `/props` reported `n_ctx = 65536`, the
-prompt tokenized to **65 407** tokens, and the model was prefilling real tokens).
+**Outcome: FAILED — three configurations, three GPU hangs, no 64K number.**
 
-It did not finish. During the **first** (warm-up) prefill:
+The runtime accepted the full context every time (`/props` reported `n_ctx = 65536`, the prompt
+tokenized to **65 407** tokens, and the model was prefilling real tokens). Each attempt then
+died mid-prefill with an amdgpu ring timeout, `device lost from bus!` and
+`GPU Recovery Failed: -19`; the card never recovered, so each attempt ended in a power cycle.
+
+| # | Configuration | VRAM at load | Prefill reached | Prefill rate, start → last | Hang |
+|---|---|---|---|---|---|
+| 1 | `-ncmoe 3 -ub 512` | 7 880 MiB (96 %) | **18 944 / 65 407 = 29 %** | 419.2 → 293.3 t/s | `ring sdma1 timeout` 19:15:59 |
+| 2 | `-ncmoe 6 -ub 256` | 7 790 MiB (95 %) | **40 448 / 65 407 = 62 %** | 292.8 → 180.0 t/s | `ring sdma0 timeout` 20:44:42 |
+| 3 | `-ncmoe 8 -ub 128` | 7 396 MiB (90 %) | **60 928 / 65 407 = 93 %** | 177.8 → 111.8 t/s | `ring gfx timeout` 20:57:16 |
+
+Attempt 1, the first crash, during its warm-up prefill:
 
 ```
 progress = 0.29  (18 944 / 65 407 tokens) at 293.3 t/s
@@ -101,27 +111,57 @@ amdgpu 0000:01:00.0: GPU Recovery Failed: -19
 amdgpu 0000:01:00.0: ring comp_1.1.0 timeout, signaled seq=133214, emitted seq=133216
 ```
 
-Full log: [`results/raw/gpu-crash-20261128-1914.log`](results/raw/gpu-crash-20261128-1914.log),
-server log: [`results/raw/ctx65536-stock-20261128-190404-server.log`](results/raw/ctx65536-stock-20261128-190404-server.log).
+Attempt 1 evidence: server log
+[`ctx65536-stock-20261128-190404-server.log`](results/raw/ctx65536-stock-20261128-190404-server.log),
+kernel log [`gpu-crash-20261128-1914.log`](results/raw/gpu-crash-20261128-1914.log). State at
+that hang: **7 880 MiB of 8 192 used** (96 %), 100 % GPU utilisation, ~164 W, 75 °C. Recovery
+failed and the process could not be reaped; killing it produced a second round of resets at
+**19:41:57** (`ring sdma0`, `ring gfx` attributed to `llama-server pid 465450`, then
+`ring comp_1.1.0` and `ring sdma1`), each ending in the same
+`GPU reset begin! → device lost from bus! → GPU Recovery Failed: -19` —
+[`gpu-crash-20261128-1941.log`](results/raw/gpu-crash-20261128-1941.log).
 
-State at the moment of the hang: **7 880 MiB VRAM used of 8 192** (96 %), 100 % GPU
-utilisation, ~164 W, 75 °C — i.e. the card was both memory-full and compute-saturated.
+Attempts 2 and 3 ran after host reboots, specifically to test the retry plan. Both got further;
+both hung the same way:
 
-Recovery failed, and the process could not be reaped. Killing it produced a second round of
-resets at **19:41:57** — `ring sdma0`, then `ring gfx` (attributed to `llama-server
-pid 465450`), then `ring comp_1.1.0` and `ring sdma1`, each ending in the same
-`GPU reset begin! → device lost from bus! → GPU Recovery Failed: -19`. Log:
-[`results/raw/gpu-crash-20261128-1941.log`](results/raw/gpu-crash-20261128-1941.log).
+| Attempt | Server log | Kernel log |
+|---|---|---|
+| 2 — `-ncmoe 6 -ub 256` | [`…-204045-server.log`](results/raw/ctx65536-stock-probe-20261128-204045-server.log) | [`gpu-crash-20261128-2044.log`](results/raw/gpu-crash-20261128-2044.log) |
+| 3 — `-ncmoe 8 -ub 128` | [`…-204756-server.log`](results/raw/ctx65536-stock-probe2-20261128-204756-server.log) | [`gpu-crash-20261128-2057.log`](results/raw/gpu-crash-20261128-2057.log) |
 
-The device never came back. As of 2026-11-29 the card still holds **7 881 MiB** of VRAM for
-the dead process, `llama-server --list-devices` blocks in uninterruptible sleep, and any tool
-that opens the render node hangs. Only a host reboot clears that state, which is why no 64K
-retry exists.
+Attempt 2 covered 40 448 tokens in 224.8 s and hung with `ring sdma0 timeout`. Attempt 3
+covered 60 928 tokens after **9 min 12 s** of prefill and hung with `ring gfx timeout`
+(`seq=533495`); the kernel wrote an amdgpu coredump (`[drm] AMDGPU device coredump file has
+been created`) immediately before that reset. Each hang needed a manual power cycle — the card
+does not come back from `-19`.
 
-**No 64K generation number is reported, and the context was not reduced to make the test
-pass.** Whether this is a hard limit, a VRAM-headroom problem (only ~300 MiB left for the
-desktop compositor) or a Polaris driver bug is unresolved; the retry plan is in
-[Failures](#failed-configurations).
+### What the three attempts establish
+
+* **More VRAM headroom moves the hang later; it does not remove it.** From ~300 MiB free
+  (attempt 1) to ~800 MiB free (attempt 3), prefill went from 29 % to 93 %.
+* **Smaller transfer batches move it later too.** `-ub 512 → 256 → 128` halved the
+  per-submission copy size at each step and survived roughly twice as many tokens, at a cost in
+  throughput: the *starting* prefill rate fell 419 → 293 → 178 t/s.
+* **It is a timeout, not an allocation failure.** No OOM, no `vkAllocateMemory` failure and no
+  Vulkan error appears in any log. Every attempt was mid-progress when the kernel declared a
+  ring timeout (`signaled seq` two submissions ahead of `emitted seq`), tried to reset, lost the
+  device and gave up with `-19`.
+* **Prefill throughput decays as the context fills** — to ~0.6–0.7× its starting rate by 90 % in
+  every attempt — so the tail of a 64K prefill is where the card has been loaded longest.
+* **Whether 100 % is reachable is unknown.** The trend (29 → 62 → 93 %) suggests a smaller
+  `-ub` might finish, but every attempt costs a power cycle. **No 64K generation number is
+  reported, and the context was not reduced to manufacture one.**
+
+Untested next steps, in the order they would be tried — none is claimed to work:
+
+1. `-ub 64` with `-ncmoe 8`, continuing the trend (prefill around 12–15 min, **ESTIMATED**).
+2. Raising the amdgpu lockup timeout (`amdgpu.lockup_timeout=`, default 10 s). This treats the
+   watchdog symptom; a real stall would simply fail later.
+3. Chunked prefill from the client (`cache_prompt: true` between chunks). That makes 64K usable,
+   but it is **not** a measurement of a 65 407-token prefill, so it is not an official result.
+
+All prefill rates quoted for 64K are `PARTIAL` observations from runs that crashed, and appear
+in no table other than this one.
 
 ---
 
@@ -129,7 +169,9 @@ desktop compositor) or a Polaris driver bug is unresolved; the retry plan is in
 
 | Configuration | Outcome | Evidence |
 |---|---|---|
-| 64K prefill, `-ncmoe 3`, 7.88 GB VRAM | **GPU hang**, `device lost from bus`, recovery failed | `results/raw/gpu-crash-20261128-1914.log` |
+| 64K prefill #1, `-ncmoe 3 -ub 512`, 7.88 GB | **GPU hang at 29 %**; `ring sdma1 timeout` → `device lost from bus`, `-19` | `results/raw/gpu-crash-20261128-1914.log` |
+| 64K prefill #2, `-ncmoe 6 -ub 256`, 7.79 GB | **GPU hang at 62 %**; `ring sdma0 timeout` → recovery failed | `results/raw/gpu-crash-20261128-2044.log` |
+| 64K prefill #3, `-ncmoe 8 -ub 128`, 7.40 GB | **GPU hang at 93 %**; `ring gfx timeout`, amdgpu coredump | `results/raw/gpu-crash-20261128-2057.log` |
 | ROCm / HIP backend | No HSA agent: `rocminfo` → `HSA_STATUS_ERROR` | [backends](backends/backend-configurations.md) §3 |
 | Strata engine | Polaris not in its `AMD_ARCHS` allow-list; 12 GB floor | backends §4 |
 | MTP speculative head | Works (84–97 % acceptance) but **halves** decode: 38.4 → 15.9 t/s | backends §6 |
@@ -137,10 +179,9 @@ desktop compositor) or a Polaris driver bug is unresolved; the retry plan is in
 | KV cache `q4_0` (64K) | No speed gain, worse quality: 41.4 vs 41.4 t/s peak, prose 36.2 vs 38.0 | backends §7 (exploratory) |
 | All-on-GPU `-ncmoe 0` | 8 098/8 192 MiB — no headroom for the desktop, prose slower | backends §7 (exploratory) |
 
-Retry plan for 64K (needs a reboot first): `-ncmoe 6` to free ~0.5 GB of VRAM headroom,
-`-ub 256` for smaller transfer batches, then a single-repetition stability probe before any
-full five-repetition run. **This retry has not been executed**, so nothing about its outcome
-is claimed here.
+The 64K retry plan was executed twice — `-ncmoe 6 -ub 256`, then `-ncmoe 8 -ub 128` — and both
+attempts hung the card, later but still fatally. Per-attempt table, evidence and the untested
+options that remain: [AI Agent Performance — 64K Context](#ai-agent-performance--64k-context).
 
 ---
 
@@ -195,6 +236,8 @@ at the top of that script. Methodology: [`methodology/benchmark-methodology.md`]
 rx580-llm-benchmarks/
 ├── README.md
 ├── CHANGELOG.md
+├── LICENSE                          MIT — covers scripts/
+├── LICENSE-RESULTS                  CC BY 4.0 — covers data + documentation
 ├── hardware/rx580.md
 ├── results/
 │   ├── benchmark_results.csv        derived from raw JSON
@@ -229,13 +272,30 @@ table above.
 
 * **Not tested:** contexts other than 4 096 / 65 536 as official results; multi-slot serving;
   other models; Windows.
-* **Not claimed:** any 64K generation speed. The prefill rate of 293 t/s is a *partial*
-  measurement of a run that crashed, not a completed prefill result.
+* **Not claimed:** any 64K number. The 111.8–419.2 t/s prefill rates reported for the 64K
+  attempts are *partial* measurements of runs that crashed at 29 %, 62 % and 93 %, not completed
+  prefill results.
 * **Verified vs partial:** the only `VERIFIED` rows in `results/benchmark_results.csv` are the
-  five 4K repetitions. The 64K prefill rate is `PARTIAL`, the 64K configuration is `FAILED`,
-  ROCm/HIP and Strata are `UNSUPPORTED`, and the `-ncmoe` / wackMall / MTP figures quoted in
-  `backends/` are exploratory single-run numbers, not official results.
+  five 4K repetitions. The 64K prefill rates are `PARTIAL` and the 64K configuration is
+  `FAILED` across three attempts, ROCm/HIP and Strata are `UNSUPPORTED`, and the `-ncmoe` /
+  wackMall / MTP figures quoted in `backends/` are exploratory single-run numbers, not official
+  results.
 * The desktop session holds 0.6–0.8 GB of VRAM throughout, so the model's usable budget is
   ~7.4 GB, not 8.0 GB. This is the reason `-ncmoe 3` is used at all.
 * Speculative decoding is excluded from official numbers because n-gram speculation feeds on
   repetitive filler text and would inflate decode artificially.
+
+## License
+
+Split by what is being reused:
+
+| Part | License | File |
+|---|---|---|
+| **Code** — everything in `scripts/` | MIT | [`LICENSE`](LICENSE) |
+| **Data and documentation** — `results/`, `hardware/`, `backends/`, `methodology/`, `README.md`, `CHANGELOG.md` | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | [`LICENSE-RESULTS`](LICENSE-RESULTS) |
+
+Reusing the numbers or tables requires attribution: *“RX 580 LLM Benchmarks” by nomd0x,
+licensed CC BY 4.0.* The scripts may be copied and modified freely under MIT.
+
+Neither license covers the third-party software and weights measured here — llama.cpp, the
+Mellum model, Mesa/RADV and ROCm remain under their own licenses and terms.

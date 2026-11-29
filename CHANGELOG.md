@@ -3,6 +3,42 @@
 All benchmark results in this repository are append-only. Corrections are recorded here with
 the reason, and invalidated measurements are kept rather than deleted.
 
+## v0.2 — 2026-11-29
+
+### Failed — 64K agent context, attempts 2 and 3
+
+The v0.1 retry plan was executed twice after host reboots. Both attempts hung the GPU and
+needed a power cycle; no 64K result exists.
+
+* **Attempt 2** — `-ncmoe 6 -ub 256`, 7 790 MiB at load: prefill reached **40 448 / 65 407
+  tokens (62 %)** at 292.8 → 180.0 t/s over 224.8 s, then `ring sdma0 timeout` →
+  `device lost from bus!` → `GPU Recovery Failed: -19` at 20:44:42. Evidence:
+  `results/raw/ctx65536-stock-probe-20261128-204045-server.log`,
+  `results/raw/gpu-crash-20261128-2044.log`.
+* **Attempt 3** — `-ncmoe 8 -ub 128`, 7 396 MiB at load: prefill reached **60 928 / 65 407
+  tokens (93 %)** at 177.8 → 111.8 t/s after 9 min 12 s, then `ring gfx timeout`
+  (`seq=533495`) with an amdgpu coredump, same `-19` reset failure at 20:57:16. Evidence:
+  `results/raw/ctx65536-stock-probe2-20261128-204756-server.log`,
+  `results/raw/gpu-crash-20261128-2057.log`.
+* Trend across all three attempts: 29 % → 62 % → 93 % as VRAM headroom rose (~300 → ~800 MiB
+  free) and the batch size fell (512 → 256 → 128), while starting prefill throughput fell
+  419 → 293 → 178 t/s. No allocation or Vulkan error in any log: each hang is a kernel ring
+  timeout during otherwise normal prefill progress.
+
+### Added
+
+* `LICENSE` — MIT, covers `scripts/`. `LICENSE-RESULTS` — CC BY 4.0, covers results and
+  documentation. The README now has a licence section explaining the split.
+* Per-attempt 64K evidence: two additional server logs and two additional kernel logs in
+  `results/raw/`.
+
+### Changed
+
+* README 64K section rewritten around three failed attempts: per-attempt table (flags, VRAM at
+  load, prefill progress, rate, hang), what the three attempts establish, and untested next
+  steps. Headline, status line, failed-configuration table and scope notes now say "three
+  attempts, no 64K number" rather than "blocked on a reboot". Version bumped to v0.2.
+
 ## v0.1 — 2026-11-28 / 2026-11-29 — preliminary
 
 First measured release. One card, one model, one backend, two context sizes.

@@ -1,0 +1,29 @@
+# Kernel log — third 64K attempt (probe2: -ncmoe 8 -ub 128)
+# Captured from journalctl -b 1d09e4b2, window 2026-11-28 20:56-20:57:16 EST
+# Run: results/raw/ctx65536-stock-probe2-20261128-204756-server.log (reached 60 928/65 407 tokens, 93%)
+
+Nov 28 20:57:14 main-pc kernel: amdgpu 0000:01:00.0: 
+Nov 28 20:57:14 main-pc kernel: amdgpu 0000:01:00.0: 
+Nov 28 20:57:15 main-pc kernel: amdgpu 0000:01:00.0: 
+Nov 28 20:57:15 main-pc kernel: amdgpu 0000:01:00.0: 
+Nov 28 20:57:16 main-pc kernel: amdgpu 0000:01:00.0: 
+Nov 28 20:57:16 main-pc kernel: amdgpu 0000:01:00.0: 
+Nov 28 20:57:16 main-pc kernel: amdgpu 0000:01:00.0: 
+Nov 28 20:57:16 main-pc kernel: amdgpu 0000:01:00.0: 
+Nov 28 20:57:16 main-pc kernel: amdgpu 0000:01:00.0: 
+Nov 28 20:57:16 main-pc kernel: amdgpu 0000:01:00.0: Dumping IP State
+Nov 28 20:57:16 main-pc kernel: amdgpu 0000:01:00.0: Dumping IP State Completed
+Nov 28 20:57:16 main-pc kernel: amdgpu 0000:01:00.0: [drm] AMDGPU device coredump file has been created
+Nov 28 20:57:16 main-pc kernel: amdgpu 0000:01:00.0: [drm] Check your /sys/class/drm/card1/device/devcoredump/data
+Nov 28 20:57:16 main-pc kernel: amdgpu 0000:01:00.0: ring gfx timeout, signaled seq=533495, emitted seq=533497
+Nov 28 20:57:16 main-pc kernel: amdgpu 0000:01:00.0:  Process llama-server pid 4912 thread llama-server pid 4912
+Nov 28 20:57:16 main-pc kernel: amdgpu 0000:01:00.0: GPU reset begin!. Source:  1
+Nov 28 20:57:16 main-pc kernel: amdgpu 0000:01:00.0: device lost from bus!
+Nov 28 20:57:16 main-pc kernel: amdgpu 0000:01:00.0: GPU reset end with ret = -19
+Nov 28 20:57:16 main-pc kernel: amdgpu 0000:01:00.0: GPU Recovery Failed: -19
+Nov 28 20:57:16 main-pc kernel: amdgpu 0000:01:00.0: 
+Nov 28 20:57:16 main-pc systemd-logind[913]: Power key pressed short.
+Nov 28 20:57:16 main-pc systemd-logind[913]: System is powering down.
+Nov 28 20:57:16 main-pc kernel: amdgpu 0000:01:00.0: 
+Nov 28 20:57:16 main-pc kernel: amdgpu 0000:01:00.0: 
+Nov 28 20:57:16 main-pc kernel: amdgpu 0000:01:00.0: 

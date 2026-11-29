@@ -1,0 +1,43 @@
+Benchmark results and documentation
+===================================
+
+Copyright (c) 2026 nomd0x
+
+The measurement data, tables, charts, logs and written documentation in this
+repository — including `results/`, `hardware/`, `backends/`, `methodology/`,
+`README.md` and `CHANGELOG.md` — are licensed under the Creative Commons
+Attribution 4.0 International License (CC BY 4.0).
+
+You are free to:
+
+  Share — copy and redistribute the material in any medium or format for any
+  purpose, even commercially.
+
+  Adapt — remix, transform, and build upon the material for any purpose, even
+  commercially.
+
+Under the following terms:
+
+  Attribution — You must give appropriate credit, provide a link to the
+  license, and indicate if changes were made. You may do so in any reasonable
+  manner, but not in any way that suggests the licensor endorses you or your
+  use.
+
+  No additional restrictions — You may not apply legal terms or technological
+  measures that legally restrict others from doing anything the license
+  permits.
+
+Suggested attribution:
+
+  "RX 580 LLM Benchmarks" by nomd0x, licensed CC BY 4.0.
+  Source: https://github.com/nomd0x/rx580-llm-benchmarks
+
+Full license deed: https://creativecommons.org/licenses/by/4.0/
+Full legal code:   https://creativecommons.org/licenses/by/4.0/legalcode
+
+CC BY 4.0 does not license the third-party software measured here (llama.cpp,
+the model weights, Mesa/RADV, ROCm) or their names and logos; those remain
+under their own licenses and terms.
+
+The scripts that produce these numbers are licensed separately under MIT —
+see `LICENSE`.
