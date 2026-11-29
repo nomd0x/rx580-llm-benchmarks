@@ -6,6 +6,8 @@ the table correct even if an older client wrote an unquoted field.
 
 Only the two official context sizes are included unless --all is passed
 (non-official runs, e.g. the 512-token smoke test, stay in raw/ only).
+Single-repetition stability probes (`*-probe*.json`, no warm-up) are exploratory by
+definition and are excluded the same way; they remain in raw/ as evidence.
 """
 import argparse, csv, glob, json, os
 
@@ -33,6 +35,8 @@ def main():
         meta = d.get("meta") or {}
         ctx = int(meta.get("context_capacity") or 0)
         if not a.all and ctx not in (4096, 65536):
+            continue
+        if not a.all and "-probe" in os.path.basename(path):
             continue
         date = os.path.basename(path).split("-ctx")[0]
         runs = [r for r in d.get("runs", []) if not r.get("warmup")]

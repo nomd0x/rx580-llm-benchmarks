@@ -21,3 +21,26 @@ Every row below comes from a run where the prompt was populated to the stated si
 | Power (W) | 163.80 | 163.60 | 164.00 | 0.20 |
 | Temperature (°C) | 75.00 | 72.00 | 79.00 | 2.70 |
 
+## AI agent (64K context) — stock — Q4_K_M
+
+* context capacity: **65536** tokens
+* populated context (measured): **65407** tokens
+* generated: **128** tokens
+* offloading: 99 (ncmoe=8)
+* repetitions: 5
+
+| Metric | Median | Min | Max | Std dev |
+|---|---|---|---|---|
+| Prompt processing (t/s) | 79.14 | 78.92 | 80.00 | 0.42 |
+| Token generation (t/s) | 26.77 | 26.75 | 26.91 | 0.07 |
+| Peak VRAM (MiB) | 7601.00 | 7598.00 | 7723.00 | 53.71 |
+| Peak server RAM (MiB) | 2510.00 | 2505.00 | 2515.00 | 3.96 |
+| Power (W) | 157.50 | 156.40 | 159.90 | 1.32 |
+| Temperature (°C) | 86.00 | 86.00 | 86.00 | 0.00 |
+
+## Chatbot vs agent workload
+
+| Backend | PP 4K | PP 64K | PP drop | TG 4K | TG 64K | TG change |
+|---|---|---|---|---|---|---|
+| stock | 374.0 | 79.1 | -78.8% | 38.29 | 26.77 | -30.1% |
+

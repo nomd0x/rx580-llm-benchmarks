@@ -10,7 +10,8 @@
 | Generated | 128 tokens | 128 tokens |
 | Tokens actually used of capacity | 4095 / 4096 | 65535 / 65536 |
 | Repetitions | 5 (+1 warm-up) | 5 (+1 warm-up) |
-| Batch size (`-b` / `-ub`) | 512 / 512 | 512 / 512 |
+| Batch size (`-b` / `-ub`) | 512 / 512 | 512 / **64** |
+| MoE experts kept on CPU (`-ncmoe`) | 3 | 8 |
 
 Capacity is split as *capacity − 128 populated + 128 generated* so that prompt and output
 together fill the context. The achieved populated count lands **one token short** of the target
@@ -21,6 +22,21 @@ anywhere in this repository is that measured count — never prompt + output.
 
 No intermediate context size (8K, 16K, 32K) is part of the official results. Any such run
 that appears under `results/raw/` is a diagnostic and is labelled as non-official.
+
+### The 64K configuration differs from the 4K one, and why
+
+The 64K column is not the 4K configuration with a bigger `-c`. Micro-batch 512 hung the GPU at
+29 % of prefill, 256 at 62 %, 128 at 93 %; `-ub 64` with one more MoE layer's experts on the CPU
+(`-ncmoe 8`) completed. Both settings are recorded for every run (the `gpu_layers` column carries
+`-ncmoe`, the `cmd` metadata carries the full argument list) and the hangs are documented with
+server and kernel logs in `results/raw/`. Nothing else differs — same model, quantization,
+backend, `-c 65536`, f16 KV cache, greedy decoding at temperature 0, 128 generated tokens, no
+speculative decoding.
+
+Consequence for comparison: the 64K numbers pay for the smaller micro-batch and the extra CPU
+offload. They are not the fastest this card could process a 65K prompt in the abstract; they are
+the fastest that finished without hanging the GPU, and both configurations are stated side by
+side so the difference is not hidden.
 
 ## Why the numbers are honest
 

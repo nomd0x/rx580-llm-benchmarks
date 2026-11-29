@@ -2,3 +2,6 @@ context_capacity,backend,quantization,metric,n,median,min,max,stdev,spread_pct
 4096,stock,Q4_K_M,pp_tokens_sec,5,374.04,372.21,375.14,1.213,0.78
 4096,stock,Q4_K_M,tg_tokens_sec,5,38.29,38.15,38.54,0.141,1.02
 4096,stock,Q4_K_M,peak_vram_mb,5,7846.00,7843.00,7938.00,44.752,1.21
+65536,stock,Q4_K_M,pp_tokens_sec,5,79.14,78.92,80.00,0.415,1.36
+65536,stock,Q4_K_M,tg_tokens_sec,5,26.77,26.75,26.91,0.067,0.60
+65536,stock,Q4_K_M,peak_vram_mb,5,7601.00,7598.00,7723.00,53.708,1.64

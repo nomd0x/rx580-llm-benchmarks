@@ -1,0 +1,80 @@
+{
+  "meta": {
+    "gpu": "AMD Radeon RX 580 8GB (Polaris 20, RADV)",
+    "model": "Mellum2.1-12B-A2.5B-Thinking",
+    "quantization": "Q4_K_M",
+    "backend": "stock",
+    "backend_version": "b12823 (1.1.0-dev, 3ab385146)",
+    "context_capacity": "65536",
+    "gpu_layers": "99 (ncmoe=8)",
+    "spec": "none",
+    "cmd": "llama-server -m /home/nomad/.lmstudio/models/JetBrains/Mellum2.1-12B-A2.5B-Thinking-GGUF/Mellum2.1-12B-A2.5B-Thinking-Q4_K_M.gguf -ngl 99 -c 65536 --device Vulkan0 --jinja --parallel 1 -b 512 -ub 512 -t 6 -ncmoe 8 -ctk f16 -ctv f16 --host 127.0.0.1 --port 8097 -ub 64"
+  },
+  "target": 65408,
+  "gen": 128,
+  "reps": 1,
+  "prompt_tokens_verified": 65407,
+  "runs": [
+    {
+      "pp_tokens_sec": 80.31147636004857,
+      "tg_tokens_sec": 27.236467871905393,
+      "prompt_tokens": 65407,
+      "generated_tokens": 128,
+      "prefill_ms": 814416.606,
+      "decode_ms": 4662.866,
+      "ttft_ms": 814493.8616752625,
+      "wall_s": 819.1603899002075,
+      "peak_vram_mb": 7677.015625,
+      "peak_ram_mb": 2515.19140625,
+      "power_w": 159.188,
+      "temperature_c": 86.0,
+      "gpu_busy_pct": 100.0,
+      "repetition": 0,
+      "warmup": false
+    }
+  ],
+  "summary": {
+    "pp_tokens_sec": {
+      "median": 80.31147636004857,
+      "min": 80.31147636004857,
+      "max": 80.31147636004857,
+      "n": 1
+    },
+    "tg_tokens_sec": {
+      "median": 27.236467871905393,
+      "min": 27.236467871905393,
+      "max": 27.236467871905393,
+      "n": 1
+    },
+    "ttft_ms": {
+      "median": 814493.8616752625,
+      "min": 814493.8616752625,
+      "max": 814493.8616752625,
+      "n": 1
+    },
+    "peak_vram_mb": {
+      "median": 7677.015625,
+      "min": 7677.015625,
+      "max": 7677.015625,
+      "n": 1
+    },
+    "peak_ram_mb": {
+      "median": 2515.19140625,
+      "min": 2515.19140625,
+      "max": 2515.19140625,
+      "n": 1
+    },
+    "power_w": {
+      "median": 159.188,
+      "min": 159.188,
+      "max": 159.188,
+      "n": 1
+    },
+    "temperature_c": {
+      "median": 86.0,
+      "min": 86.0,
+      "max": 86.0,
+      "n": 1
+    }
+  }
+}

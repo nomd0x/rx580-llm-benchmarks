@@ -6,16 +6,16 @@
 <rect x="107.5" y="99.2" width="125.0" height="220.8" class="b1" rx="3"/>
 <text x="170.0" y="93.2" class="v">374.0</text>
 <text x="170.0" y="338.0" class="l">stock 4K</text>
-<rect x="307.5" y="154.4" width="125.0" height="165.6" class="na" rx="3"/>
-<text x="370.0" y="237.2" class="na_t">no data</text>
+<rect x="307.5" y="273.3" width="125.0" height="46.7" class="b1" rx="3"/>
+<text x="370.0" y="267.3" class="v">79.1</text>
 <text x="370.0" y="338.0" class="l">stock 64K</text>
 <line x1="70" y1="320" x2="470.0" y2="320" class="ax"/>
 <text x="500.0" y="26" class="t">Token generation (tokens/s)</text>
 <rect x="537.5" y="99.2" width="125.0" height="220.8" class="b1" rx="3"/>
 <text x="600.0" y="93.2" class="v">38.3</text>
 <text x="600.0" y="338.0" class="l">stock 4K</text>
-<rect x="737.5" y="154.4" width="125.0" height="165.6" class="na" rx="3"/>
-<text x="800.0" y="237.2" class="na_t">no data</text>
+<rect x="737.5" y="165.6" width="125.0" height="154.4" class="b1" rx="3"/>
+<text x="800.0" y="159.6" class="v">26.8</text>
 <text x="800.0" y="338.0" class="l">stock 64K</text>
 <line x1="500.0" y1="320" x2="900.0" y2="320" class="ax"/>
 <text x="70" y="366" class="lg">Prompts: 4K = 3 967 tokens, 64K = 65 407 tokens, 128 generated, median of 5 runs. Dashed slot = no verified data.</text>

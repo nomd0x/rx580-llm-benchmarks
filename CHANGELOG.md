@@ -3,6 +3,40 @@
 All benchmark results in this repository are append-only. Corrections are recorded here with
 the reason, and invalidated measurements are kept rather than deleted.
 
+## v0.3 — 2026-11-29
+
+### Added — 64K agent context (VERIFIED)
+
+* **64K result:** 5 measured repetitions after 1 warm-up, 65 407 populated tokens, 128 generated.
+  Prefill median **79.14 t/s** (78.92–80.00, sd 0.42), decode median **26.77 t/s**
+  (26.75–26.91, sd 0.07), TTFT **826 516 ms**, peak VRAM **7 601 MiB**, peak RSS
+  **2 510 MiB**, **157.5 W**, **86 °C**. Raw evidence:
+  `results/raw/ctx65536-stock-official64-20261128-213656.json` and its server log.
+* **Working 64K configuration:** `-ncmoe 8` with `-ub 64`. A single-repetition probe with the
+  same flags completed first (`results/raw/ctx65536-stock-probe3-20261128-212146.json`), and the
+  official five-repetition run then reproduced it within 1.4 %.
+* The 64K row enters `results/benchmark_results.csv` (now 10 verified rows: 5 × 4K, 5 × 64K),
+  and `results/summaries/` was regenerated — the chart no longer draws an empty 64K slot.
+
+### Changed
+
+* README 64K section rebuilt around the verified result: metric table, exact configuration, what
+  it means in practice, and the three hangs kept beneath it as the reason `-ub 64` is
+  load-bearing. Headline, status line and scope notes updated; version bumped to v0.3.
+* `scripts/run_official.sh` now runs the 64K pass with `--ncmoe 8 -- -ub 64`. It previously used
+  the 4K flags, which hang this card — anyone reproducing from the old script would have wedged
+  their GPU.
+* `scripts/rebuild_csv.py` now excludes `*-probe*.json` from the published table unless `--all`
+  is passed: single-repetition stability probes are exploratory by definition and stay in
+  `raw/` as evidence.
+* Methodology: the batch/offload row now reads 512 / **64** with `-ncmoe` 8 for 64K, plus a
+  section explaining the deviation, why it was necessary and what it costs.
+
+### Notes
+
+* The v0.2 failure entries stand as recorded. Those configurations did hang the card; they were
+  superseded by `-ub 64`, not mistaken.
+
 ## v0.2 — 2026-11-29
 
 ### Failed — 64K agent context, attempts 2 and 3
