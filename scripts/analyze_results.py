@@ -141,33 +141,50 @@ def make_chart(stats, by_backend):
             if ctx in d:
                 series.append((f"{backend} {ctx//1024}K", d[ctx]))
 
-    def panel(title, key, ymax_pad=1.25, unit=""):
+    # Context sizes the methodology calls for that produced no verified row. They are drawn
+    # as an empty slot: missing data must never look like a zero measurement.
+    missing = [f"{b} 64K" for b, d in by_backend.items()
+               if 4096 in d and 65536 not in d]
+
+    def panel(key, ymax_pad=1.25):
         bars = sorted(((lbl, s[key]["median"]) for lbl, s in series if s[key]),
                       key=lambda t: t[0])
         if not bars:
-            return "", 0
+            return [], 0
         return bars, max(b[1] for b in bars) * ymax_pad
 
-    pp, pp_max = panel("Prompt processing", "pp")
-    tg, tg_max = panel("Token generation", "tg")
+    pp, pp_max = panel("pp")
+    tg, tg_max = panel("tg")
 
     W, H = 900, 380
     pad_l, pad_b, pad_t = 70, 60, 44
     panel_w = (W - pad_l - 30) / 2
 
-    def draw(bars, ymax, x0, title, unit):
+    def draw(bars, ymax, x0, title, missing_labels):
         out = [f'<text x="{x0}" y="26" class="t">{title} (tokens/s)</text>']
         plot_h = H - pad_b - pad_t
-        bw = panel_w / (len(bars) * 1.6)
+        slots = max(1, len(bars) + len(missing_labels))
+        slot_w = panel_w / slots
+        bw = slot_w / 1.6
         for i, (lbl, val) in enumerate(bars):
             h = plot_h * val / ymax if ymax else 0
-            x = x0 + i * (panel_w / len(bars)) + (panel_w / len(bars) - bw) / 2
+            x = x0 + i * slot_w + (slot_w - bw) / 2
             y = H - pad_b - h
             cls = "b1" if "4K" in lbl else "b2"
             out.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{bw:.1f}" '
                        f'height="{h:.1f}" class="{cls}" rx="3"/>')
             out.append(f'<text x="{x + bw/2:.1f}" y="{y - 6:.1f}" class="v">'
                        f'{val:.1f}</text>')
+            out.append(f'<text x="{x + bw/2:.1f}" y="{H - pad_b + 18:.1f}" '
+                       f'class="l">{lbl}</text>')
+        for j, lbl in enumerate(missing_labels):
+            i = len(bars) + j
+            x = x0 + i * slot_w + (slot_w - bw) / 2
+            ghost_h = plot_h * 0.6
+            out.append(f'<rect x="{x:.1f}" y="{H-pad_b-ghost_h:.1f}" '
+                       f'width="{bw:.1f}" height="{ghost_h:.1f}" class="na" rx="3"/>')
+            out.append(f'<text x="{x + bw/2:.1f}" y="{H-pad_b-ghost_h/2:.1f}" '
+                       f'class="na_t">no data</text>')
             out.append(f'<text x="{x + bw/2:.1f}" y="{H - pad_b + 18:.1f}" '
                        f'class="l">{lbl}</text>')
         out.append(f'<line x1="{x0}" y1="{H-pad_b}" x2="{x0+panel_w}" '
@@ -181,12 +198,16 @@ def make_chart(stats, by_backend):
             '<style>.t{font-size:15px;font-weight:600;fill:#111}'
             '.v{font-size:12px;fill:#111;text-anchor:middle}'
             '.l{font-size:11px;fill:#444;text-anchor:middle}'
+            '.lg{font-size:11px;fill:#444;text-anchor:start}'
+            '.na{fill:#ffffff;stroke:#8a8a8a;stroke-width:1.2;stroke-dasharray:6 4}'
+            '.na_t{font-size:11px;fill:#777;text-anchor:middle}'
             '.ax{stroke:#999;stroke-width:1}'
             '.b1{fill:#2f6feb}.b2{fill:#d97706}</style>']
-    body += draw(pp, pp_max, pad_l, "Prompt processing", "t/s")
-    body += draw(tg, tg_max, pad_l + panel_w + 30, "Token generation", "t/s")
-    body += [f'<text x="{pad_l}" y="{H-14}" class="l">'
-             f'blue = 4K chatbot context, orange = 64K agent context</text>']
+    body += draw(pp, pp_max, pad_l, "Prompt processing", missing)
+    body += draw(tg, tg_max, pad_l + panel_w + 30, "Token generation", missing)
+    body += [f'<text x="{pad_l}" y="{H-14}" class="lg">'
+             f'Prompts: 4K = 3 967 tokens, 64K = 65 407 tokens, 128 generated, '
+             f'median of 5 runs. Dashed slot = no verified data.</text>']
     body.append("</svg>")
     with open(os.path.join(OUT, "context-comparison.svg"), "w") as fh:
         fh.write("\n".join(body))

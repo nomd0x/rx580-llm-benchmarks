@@ -21,15 +21,26 @@ power_now=$(cat "$hwmon/power1_average" 2>/dev/null || cat "$hwmon/power1_input"
 clk=$(cat "$DEV/pp_dpm_sclk" 2>/dev/null | grep -E '^\s*[0-9]+:\s' | grep '\*' | head -1)
 vram_total=$(cat "$DEV/mem_info_vram_total" 2>/dev/null)
 vram_used=$(cat "$DEV/mem_info_vram_used" 2>/dev/null)
+pwr_cap=$(cat "$hwmon"/power1_cap 2>/dev/null)
+pwr_cap_max=$(cat "$hwmon"/power1_cap_max 2>/dev/null)
 
 # Vulkan
 vk_icd=$(ls /usr/share/vulkan/icd.d/ 2>/dev/null | tr '\n' ' ')
 vk_info=$(vulkaninfo --summary 2>/dev/null | grep -E 'deviceName|driverVersion|apiVersion|driverID|deviceType' | head -12)
 vk_ver=$(vulkaninfo --summary 2>/dev/null | grep -m1 'Vulkan Instance Version')
 # ROCm / HIP
-rocm_ver=$(cat /opt/rocm/.info/version 2>/dev/null || echo "not installed")
+# ROCm: the distro packages do not ship /opt/rocm/.info/version, so fall back to rpm.
+rocm_ver=$(cat /opt/rocm/.info/version 2>/dev/null \
+  || rpm -q --qf '%{VERSION}-%{RELEASE}\n' rocm-core 2>/dev/null \
+  || echo "not installed")
+hip_rt=$(rpm -q hip-runtime-amd 2>/dev/null || echo "hip-runtime-amd not installed")
 hipcc_ver=$(hipcc --version 2>/dev/null | tail -1 || echo "hipcc not available")
-rocm_smi=$(rocm-smi --showproductname 2>&1 | head -5 || echo "rocm-smi not available")
+# Management interface (SMU/sysfs) vs compute runtime (HSA) are different layers: --showproductname
+# may work while rocminfo has no agent. Capture both, with timeouts so a wedged GPU cannot hang this.
+rocm_smi=$(timeout 20 rocm-smi --showproductname 2>&1 | head -12)
+[ -z "$rocm_smi" ] && rocm_smi="rocm-smi returned nothing"
+hsa_probe=$(timeout 25 rocminfo 2>&1 | tail -4)
+[ -z "$hsa_probe" ] && hsa_probe="rocminfo returned nothing"
 # Polaris gfx803 support check (does the installed clang know the target?)
 llc_targets=$(llc --version 2>/dev/null | sed -n '/Available Targets/,$p' | grep -c . || echo 0)
 
@@ -62,6 +73,7 @@ cat > "$OUT" <<EOF
 | Current core clock (pp_dpm_sclk) | ${clk:-unavailable} |
 | Temperature (now) | $([ -n "$temp_now" ] && echo "$(( temp_now / 1000 )) °C" || echo "sensor unavailable") |
 | Power draw (now) | $([ -n "$power_now" ] && echo "$(( power_now / 1000000 )) W" || echo "sensor unavailable") |
+| Power limit \`power1_cap\` | $([ -n "$pwr_cap" ] && echo "$(( pwr_cap / 1000000 )) W configured, $(( ${pwr_cap_max:-0} / 1000000 )) W maximum" || echo "sensor unavailable") |
 | hwmon path | ${hwmon:-none} |
 
 ## Software stack
@@ -72,7 +84,8 @@ cat > "$OUT" <<EOF
 | Kernel | ${kernel} |
 | Mesa / RADV ICD | ${vk_icd:-none found} |
 | Vulkan instance | ${vk_ver:-unknown} |
-| ROCm | ${rocm_ver} |
+| ROCm packages | ${rocm_ver} |
+| hip-runtime-amd | ${hip_rt} |
 | hipcc | ${hipcc_ver} |
 | CPU | ${cpu_model} |
 | CPU cores / threads | ${cpu_cores} / ${cpu_threads} |
@@ -85,10 +98,18 @@ cat > "$OUT" <<EOF
 ${vk_info:-vulkaninfo unavailable}
 \`\`\`
 
-## ROCm probe
+## ROCm / HIP probe
+
+Management interface (\`rocm-smi\`):
 
 \`\`\`
 ${rocm_smi}
+\`\`\`
+
+Compute runtime (\`rocminfo\`, last lines):
+
+\`\`\`
+${hsa_probe}
 \`\`\`
 
 ## Notes on support verification
@@ -97,6 +118,9 @@ ${rocm_smi}
   \`hipcc\` will emit code for it only with an explicit \`--offload-arch=gfx803\` and no official
   library support. This is **verified**, not assumed — see \`backends/backend-configurations.md\`
   for the exact probes and their output.
+* Management and compute are separate layers: SMU/sysfs access (\`rocm-smi\`, hwmon) works on
+  this card, the HSA compute runtime exposes no agent, and \`hip-runtime-amd\` is not installed.
+  A working \`rocm-smi\` is not evidence that ROCm compute works.
 * Vulkan works through Mesa RADV on Polaris, which is the supported path used here.
 EOF
 

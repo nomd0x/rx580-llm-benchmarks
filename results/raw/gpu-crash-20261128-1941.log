@@ -1,0 +1,39 @@
+== amdgpu events 2026-11-28 19:41:57 (second reset round, after the wedged process was killed) ==
+== source: journalctl -k, kernel 7.2.11-200.fc44.x86_64, filtered to amdgpu 0000:01:00.0 ==
+
+Nov 28 19:41:57 main-pc kernel: amdgpu 0000:01:00.0:
+Nov 28 19:41:57 main-pc kernel: amdgpu 0000:01:00.0: Dumping IP State
+Nov 28 19:41:57 main-pc kernel: amdgpu 0000:01:00.0: Dumping IP State Completed
+Nov 28 19:41:57 main-pc kernel: amdgpu 0000:01:00.0: ring sdma0 timeout, signaled seq=426350, emitted seq=426353
+Nov 28 19:41:57 main-pc kernel: amdgpu 0000:01:00.0: GPU reset begin!. Source:  1
+Nov 28 19:41:57 main-pc kernel: amdgpu 0000:01:00.0: device lost from bus!
+Nov 28 19:41:57 main-pc kernel: amdgpu 0000:01:00.0: GPU reset end with ret = -19
+Nov 28 19:41:57 main-pc kernel: amdgpu 0000:01:00.0: GPU Recovery Failed: -19
+Nov 28 19:41:57 main-pc kernel: amdgpu 0000:01:00.0: Dumping IP State
+Nov 28 19:41:57 main-pc kernel: amdgpu 0000:01:00.0: Dumping IP State Completed
+Nov 28 19:41:57 main-pc kernel: amdgpu 0000:01:00.0: ring gfx timeout, signaled seq=39690951, emitted seq=39690953
+Nov 28 19:41:57 main-pc kernel: amdgpu 0000:01:00.0:  Process llama-server pid 465450 thread llama-server pid 465450
+Nov 28 19:41:57 main-pc kernel: amdgpu 0000:01:00.0: GPU reset begin!. Source:  1
+Nov 28 19:41:57 main-pc kernel: amdgpu 0000:01:00.0: device lost from bus!
+Nov 28 19:41:57 main-pc kernel: amdgpu 0000:01:00.0: GPU reset end with ret = -19
+Nov 28 19:41:57 main-pc kernel: amdgpu 0000:01:00.0: GPU Recovery Failed: -19
+Nov 28 19:41:57 main-pc kernel: amdgpu 0000:01:00.0: Dumping IP State
+Nov 28 19:41:57 main-pc kernel: amdgpu 0000:01:00.0: Dumping IP State Completed
+Nov 28 19:41:57 main-pc kernel: amdgpu 0000:01:00.0: ring comp_1.1.0 timeout, signaled seq=133214, emitted seq=133216
+Nov 28 19:41:57 main-pc kernel: amdgpu 0000:01:00.0: GPU reset begin!. Source:  1
+Nov 28 19:41:57 main-pc kernel: amdgpu 0000:01:00.0: device lost from bus!
+Nov 28 19:41:57 main-pc kernel: amdgpu 0000:01:00.0: GPU reset end with ret = -19
+Nov 28 19:41:57 main-pc kernel: amdgpu 0000:01:00.0: GPU Recovery Failed: -19
+Nov 28 19:41:57 main-pc kernel: amdgpu 0000:01:00.0: Dumping IP State
+Nov 28 19:41:57 main-pc kernel: amdgpu 0000:01:00.0: Dumping IP State Completed
+Nov 28 19:41:57 main-pc kernel: amdgpu 0000:01:00.0: ring sdma1 timeout, signaled seq=224047, emitted seq=224049
+Nov 28 19:41:57 main-pc kernel: amdgpu 0000:01:00.0: GPU reset begin!. Source:  1
+Nov 28 19:41:57 main-pc kernel: amdgpu 0000:01:00.0: device lost from bus!
+
+== State observed after this event (2026-11-29, ~24 h later) ==
+- /sys/class/drm/card1/device/mem_info_vram_used: 8264761344 bytes (7 881 MiB) still allocated
+- llama-server --list-devices: blocked in uninterruptible sleep (D), never returns
+- rocm-smi --showproductname: blocked in uninterruptible sleep (D)
+- /sys/class/drm/card1/device/hwmon/hwmon1/power1_input: 1073737824 (invalid 1 073.7 W reading),
+  power1_average: empty -- sensor path itself is unreliable after failed recovery
+- No reboot had been performed, so the device was never re-initialised.

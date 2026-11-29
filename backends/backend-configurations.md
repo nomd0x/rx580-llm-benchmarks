@@ -150,3 +150,21 @@ Measured sweep at 64K (f16 KV, n-gram speculation on) shows the shape of the tra
 | MTP speculative head (`draft-mtp`) | Downloaded, quantized and measured: 84–97 % draft acceptance but decode **halved** (38.4 → 15.9 t/s), because the verify step is a multi-token batch on a compute-bound GPU. See §7. |
 | EAGLE3 / small draft model | No draft model with Mellum's 98 304-token vocab exists. |
 | n-gram speculation (`ngram-map-k4v`) | Works (+~8 % on real chat), but **excluded from official runs** because it exploits repetitive filler text and would inflate the numbers. |
+
+---
+
+## 7. Exploratory tuning measurements — not official results
+
+These were measured in the same session with earlier ad-hoc launchers, **before** the benchmark
+harness existed. Their raw logs were not retained in this repository, so no
+`results/benchmark_results.csv` row exists for either of them, and they must not be compared
+against the official 4K figures: different prompt, different sampling, and n-gram speculation
+enabled in some of those runs.
+
+| Configuration | Observation | Verdict |
+|---|---|---|
+| f16 KV vs `q4_0` KV at 64K | Peak decode **41.4 t/s in both**; prose 36.2 (q4_0) vs 38.0 (f16) | no throughput gain, quality risk → f16 kept |
+| `-ncmoe 0` (all experts on GPU) | **8 098 / 8 192 MiB** used, no headroom for the desktop, slower prose | rejected → `-ncmoe 3` |
+
+The `-ncmoe` sweep itself is in §5; MTP and iGPU numbers are in §6. Treat every figure in this
+section and §5/§6 as `PARTIAL`/exploratory evidence, never as a reproducible headline number.

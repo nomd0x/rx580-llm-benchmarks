@@ -244,7 +244,7 @@ def main():
                 r["repetition"],
                 round(r["pp_tokens_sec"], 2), round(r["tg_tokens_sec"], 2),
                 round(r["peak_vram_mb"] or 0), round(r["peak_ram_mb"] or 0),
-                round(r["power_w"] or 0), round(r["temperature_c"] or 0),
+                round(r["power_w"] or 0, 1), round(r["temperature_c"] or 0),
                 meta.get("gpu_layers", ""), "ok"])
     print(f"csv  -> {a.csv} (+{len(measured)} rows)")
 

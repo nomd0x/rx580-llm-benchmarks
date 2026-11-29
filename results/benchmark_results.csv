@@ -1,6 +1,6 @@
 date,gpu,model,quantization,backend,backend_version,context_capacity,populated_context,prompt_tokens,generated_tokens,repetition,pp_tokens_sec,tg_tokens_sec,peak_vram_mb,peak_ram_mb,power_w,temperature_c,gpu_layers,status
-2026-11-28T19:02:36,"AMD Radeon RX 580 8GB (Polaris 20, RADV)",Mellum2.1-12B-A2.5B-Thinking,Q4_K_M,stock,"b12823 (1.1.0-dev, 3ab385146)",4096,3967,3967,128,0,375.14,38.15,7938,1206,164,72,99 (ncmoe=3),ok
-2026-11-28T19:02:36,"AMD Radeon RX 580 8GB (Polaris 20, RADV)",Mellum2.1-12B-A2.5B-Thinking,Q4_K_M,stock,"b12823 (1.1.0-dev, 3ab385146)",4096,3967,3967,128,1,374.75,38.29,7909,1206,164,74,99 (ncmoe=3),ok
-2026-11-28T19:02:36,"AMD Radeon RX 580 8GB (Polaris 20, RADV)",Mellum2.1-12B-A2.5B-Thinking,Q4_K_M,stock,"b12823 (1.1.0-dev, 3ab385146)",4096,3967,3967,128,2,374.04,38.54,7843,1206,164,75,99 (ncmoe=3),ok
-2026-11-28T19:02:36,"AMD Radeon RX 580 8GB (Polaris 20, RADV)",Mellum2.1-12B-A2.5B-Thinking,Q4_K_M,stock,"b12823 (1.1.0-dev, 3ab385146)",4096,3967,3967,128,3,373.02,38.32,7843,1206,164,77,99 (ncmoe=3),ok
-2026-11-28T19:02:36,"AMD Radeon RX 580 8GB (Polaris 20, RADV)",Mellum2.1-12B-A2.5B-Thinking,Q4_K_M,stock,"b12823 (1.1.0-dev, 3ab385146)",4096,3967,3967,128,4,372.21,38.29,7846,1206,164,79,99 (ncmoe=3),ok
+2026-11-28T19:02:36,"AMD Radeon RX 580 8GB (Polaris 20, RADV)",Mellum2.1-12B-A2.5B-Thinking,Q4_K_M,stock,"b12823 (1.1.0-dev, 3ab385146)",4096,3967,3967,128,0,375.14,38.15,7938,1206,164.0,72,99 (ncmoe=3),ok
+2026-11-28T19:02:36,"AMD Radeon RX 580 8GB (Polaris 20, RADV)",Mellum2.1-12B-A2.5B-Thinking,Q4_K_M,stock,"b12823 (1.1.0-dev, 3ab385146)",4096,3967,3967,128,1,374.75,38.29,7909,1206,164.0,74,99 (ncmoe=3),ok
+2026-11-28T19:02:36,"AMD Radeon RX 580 8GB (Polaris 20, RADV)",Mellum2.1-12B-A2.5B-Thinking,Q4_K_M,stock,"b12823 (1.1.0-dev, 3ab385146)",4096,3967,3967,128,2,374.04,38.54,7843,1206,163.6,75,99 (ncmoe=3),ok
+2026-11-28T19:02:36,"AMD Radeon RX 580 8GB (Polaris 20, RADV)",Mellum2.1-12B-A2.5B-Thinking,Q4_K_M,stock,"b12823 (1.1.0-dev, 3ab385146)",4096,3967,3967,128,3,373.02,38.32,7843,1206,163.6,77,99 (ncmoe=3),ok
+2026-11-28T19:02:36,"AMD Radeon RX 580 8GB (Polaris 20, RADV)",Mellum2.1-12B-A2.5B-Thinking,Q4_K_M,stock,"b12823 (1.1.0-dev, 3ab385146)",4096,3967,3967,128,4,372.21,38.29,7846,1206,163.8,79,99 (ncmoe=3),ok

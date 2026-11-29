@@ -5,15 +5,19 @@
 | | Chatbot | AI agent |
 |---|---|---|
 | Context capacity (`-c`) | **4096** | **65536** |
-| Populated before generation | 3968 tokens | 65408 tokens |
+| Populated before generation (target) | 3968 tokens | 65408 tokens |
+| Populated before generation (achieved) | **3967** | **65407** |
 | Generated | 128 tokens | 128 tokens |
-| Total tokens used | 4096 | 65536 |
+| Tokens actually used of capacity | 4095 / 4096 | 65535 / 65536 |
 | Repetitions | 5 (+1 warm-up) | 5 (+1 warm-up) |
 | Batch size (`-b` / `-ub`) | 512 / 512 | 512 / 512 |
 
-Capacity is deliberately split as *capacity − 128 populated + 128 generated* so that the
-run fills the **entire** context, prompt and output together. The prompt length reported
-anywhere in this repository is the measured prompt token count — never prompt + output.
+Capacity is split as *capacity − 128 populated + 128 generated* so that prompt and output
+together fill the context. The achieved populated count lands **one token short** of the target
+(3967 vs 3968, 65407 vs 65408): the prompt is a prefix of a fixed filler word list, and the
+tokenizer cannot always land exactly on the target, so `bench_client.py` binary-searches for the
+longest prefix **≤ target** and stores what it actually achieved. The prompt length reported
+anywhere in this repository is that measured count — never prompt + output.
 
 No intermediate context size (8K, 16K, 32K) is part of the official results. Any such run
 that appears under `results/raw/` is a diagnostic and is labelled as non-official.
@@ -39,6 +43,16 @@ that appears under `results/raw/` is a diagnostic and is labelled as non-officia
 6. **Warm-up is discarded.** One full request runs before the five measured ones.
 7. **Nothing is re-tested on a busy GPU.** The driver aborts if anything already answers on
    the benchmark port, so two servers can never share the 8 GB card.
+
+## How spread is reported
+
+`results/summaries/run-variation.csv` reports, per metric, `n`, median, min, max, standard
+deviation and `spread_pct` (peak-to-peak: `(max − min) / median`). The README quotes the
+**relative standard deviation** (`stdev / median`) and always next to the peak-to-peak figure,
+so the two are never confused.
+
+Telemetry (`peak_vram_mb`, `peak_ram_mb`, `power_w`, `temperature_c`) is sampled at 2 Hz while
+a request is in flight, so those values are maxima of sensor samples, not run averages.
 
 ## What is recorded per repetition
 

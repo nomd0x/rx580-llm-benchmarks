@@ -18,6 +18,6 @@ Every row below comes from a run where the prompt was populated to the stated si
 | Token generation (t/s) | 38.29 | 38.15 | 38.54 | 0.14 |
 | Peak VRAM (MiB) | 7846.00 | 7843.00 | 7938.00 | 44.75 |
 | Peak server RAM (MiB) | 1206.00 | 1206.00 | 1206.00 | 0.00 |
-| Power (W) | 164.00 | 164.00 | 164.00 | 0.00 |
+| Power (W) | 163.80 | 163.60 | 164.00 | 0.20 |
 | Temperature (°C) | 75.00 | 72.00 | 79.00 | 2.70 |
 

@@ -21,7 +21,7 @@ SPEC=none
 LABEL=""
 EXTRA=()
 
-MODEL_DEFAULT=/home/nomad/.lmstudio/models/JetBrains/Mellum2.1-12B-A2.5B-Thinking-GGUF/Mellum2.1-12B-A2.5B-Thinking-Q4_K_M.gguf
+MODEL_DEFAULT=${HOME}/.lmstudio/models/JetBrains/Mellum2.1-12B-A2.5B-Thinking-GGUF/Mellum2.1-12B-A2.5B-Thinking-Q4_K_M.gguf
 MODEL=${MODEL:-$MODEL_DEFAULT}
 QUANT=${QUANT:-Q4_K_M}
 

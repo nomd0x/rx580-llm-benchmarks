@@ -1,16 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="380" viewBox="0 0 900 380" font-family="system-ui,sans-serif">
 <rect width="100%" height="100%" fill="#ffffff"/>
-<style>.t{font-size:15px;font-weight:600;fill:#111}.v{font-size:12px;fill:#111;text-anchor:middle}.l{font-size:11px;fill:#444;text-anchor:middle}.ax{stroke:#999;stroke-width:1}.b1{fill:#2f6feb}.b2{fill:#d97706}</style>
+<style>.t{font-size:15px;font-weight:600;fill:#111}.v{font-size:12px;fill:#111;text-anchor:middle}.l{font-size:11px;fill:#444;text-anchor:middle}.lg{font-size:11px;fill:#444;text-anchor:start}.na{fill:#ffffff;stroke:#8a8a8a;stroke-width:1.2;stroke-dasharray:6 4}.na_t{font-size:11px;fill:#777;text-anchor:middle}.ax{stroke:#999;stroke-width:1}.b1{fill:#2f6feb}.b2{fill:#d97706}</style>
 <text x="70" y="26" class="t">Prompt processing (tokens/s)</text>
-<rect x="145.0" y="99.2" width="250.0" height="220.8" class="b1" rx="3"/>
-<text x="270.0" y="93.2" class="v">374.0</text>
-<text x="270.0" y="338.0" class="l">stock 4K</text>
+<rect x="107.5" y="99.2" width="125.0" height="220.8" class="b1" rx="3"/>
+<text x="170.0" y="93.2" class="v">374.0</text>
+<text x="170.0" y="338.0" class="l">stock 4K</text>
+<rect x="307.5" y="154.4" width="125.0" height="165.6" class="na" rx="3"/>
+<text x="370.0" y="237.2" class="na_t">no data</text>
+<text x="370.0" y="338.0" class="l">stock 64K</text>
 <line x1="70" y1="320" x2="470.0" y2="320" class="ax"/>
 <text x="500.0" y="26" class="t">Token generation (tokens/s)</text>
-<rect x="575.0" y="99.2" width="250.0" height="220.8" class="b1" rx="3"/>
-<text x="700.0" y="93.2" class="v">38.3</text>
-<text x="700.0" y="338.0" class="l">stock 4K</text>
+<rect x="537.5" y="99.2" width="125.0" height="220.8" class="b1" rx="3"/>
+<text x="600.0" y="93.2" class="v">38.3</text>
+<text x="600.0" y="338.0" class="l">stock 4K</text>
+<rect x="737.5" y="154.4" width="125.0" height="165.6" class="na" rx="3"/>
+<text x="800.0" y="237.2" class="na_t">no data</text>
+<text x="800.0" y="338.0" class="l">stock 64K</text>
 <line x1="500.0" y1="320" x2="900.0" y2="320" class="ax"/>
-<text x="70" y="366" class="l">blue = 4K chatbot context, orange = 64K agent context</text>
+<text x="70" y="366" class="lg">Prompts: 4K = 3 967 tokens, 64K = 65 407 tokens, 128 generated, median of 5 runs. Dashed slot = no verified data.</text>
 </svg>

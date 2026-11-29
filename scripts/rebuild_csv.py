@@ -53,7 +53,7 @@ def main():
                 round(r.get("pp_tokens_sec") or 0, 2),
                 round(r.get("tg_tokens_sec") or 0, 2),
                 round(r.get("peak_vram_mb") or 0), round(r.get("peak_ram_mb") or 0),
-                round(r.get("power_w") or 0), round(r.get("temperature_c") or 0),
+                round(r.get("power_w") or 0, 1), round(r.get("temperature_c") or 0),
                 meta.get("gpu_layers", ""), "ok",
             ])
 
