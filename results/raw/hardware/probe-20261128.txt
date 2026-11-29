@@ -1,0 +1,133 @@
+00:02.0 Display controller [0380]: Intel Corporation CometLake-S GT2 [UHD Graphics 630] [8086:9bc5] (rev 05)
+00:1f.3 Audio device [0403]: Intel Corporation Device [8086:f0c8] (rev 11)
+01:00.0 VGA compatible controller [0300]: Advanced Micro Devices, Inc. [AMD/ATI] Ellesmere [Radeon RX 470/480/570/570X/580/580X/590] [1002:67df] (rev e7)
+01:00.1 Audio device [0403]: Advanced Micro Devices, Inc. [AMD/ATI] Ellesmere HDMI Audio [Radeon RX 470/480 / 570/580/590] [1002:aaf0]
+--- vulkaninfo ---
+WARNING: [Loader Message] Code 0 : terminator_CreateInstance: Received return code -9 from call to vkCreateInstance in ICD /usr/lib64/libvulkan_dzn.so. Skipping this driver.
+WARNING: [Loader Message] Code 0 : ICD for selected physical device does not export vkGetPhysicalDeviceDisplayPlanePropertiesKHR!
+WARNING: [Loader Message] Code 0 : ICD for selected physical device does not export vkGetPhysicalDeviceDisplayPropertiesKHR!
+==========
+VULKANINFO
+==========
+
+Vulkan Instance Version: 1.4.341
+
+
+Instance Extensions: count = 26
+-------------------------------
+VK_EXT_acquire_drm_display             : extension revision 1
+VK_EXT_acquire_xlib_display            : extension revision 1
+VK_EXT_debug_report                    : extension revision 10
+VK_EXT_debug_utils                     : extension revision 2
+VK_EXT_direct_mode_display             : extension revision 1
+VK_EXT_display_surface_counter         : extension revision 1
+VK_EXT_headless_surface                : extension revision 1
+VK_EXT_layer_settings                  : extension revision 2
+VK_EXT_surface_maintenance1            : extension revision 1
+VK_EXT_swapchain_colorspace            : extension revision 5
+VK_KHR_device_group_creation           : extension revision 1
+VK_KHR_display                         : extension revision 23
+VK_KHR_external_fence_capabilities     : extension revision 1
+VK_KHR_external_memory_capabilities    : extension revision 1
+VK_KHR_external_semaphore_capabilities : extension revision 1
+VK_KHR_get_display_properties2         : extension revision 1
+VK_KHR_get_physical_device_properties2 : extension revision 2
+VK_KHR_get_surface_capabilities2       : extension revision 1
+VK_KHR_portability_enumeration         : extension revision 1
+VK_KHR_surface                         : extension revision 25
+VK_KHR_surface_maintenance1            : extension revision 1
+VK_KHR_surface_protected_capabilities  : extension revision 1
+VK_KHR_wayland_surface                 : extension revision 6
+VK_KHR_xcb_surface                     : extension revision 6
+VK_KHR_xlib_surface                    : extension revision 6
+VK_LUNARG_direct_driver_loading        : extension revision 1
+
+Instance Layers: count = 2
+--- rocm-smi ---
+WARNING: AMD GPU device(s) is/are in a low-power state. Check power control/runtime_status
+
+
+
+============================================ ROCm System Management Interface ============================================
+====================================================== Concise Info ======================================================
+Device  Node  IDs              Temp    Power     Partitions          SCLK     MCLK     Fan     Perf  PwrCap  VRAM%  GPU%  
+[3m              (DID,     GUID)  (Edge)  (Socket)  (Mem, Compute, ID)                                                       [0m
+==========================================================================================================================
+0       1     0x67df,   63150  45.0°C  46.508W   N/A, N/A, 0         1215Mhz  2000Mhz  48.63%  high  155.0W  9%     0%    
+==========================================================================================================================
+================================================== End of ROCm SMI Log ===================================================
+--- hipcc ---
+Target: x86_64-redhat-linux-gnu
+Thread model: posix
+InstalledDir: /usr/lib64/rocm/llvm/bin
+--- sensors ---
+iwlwifi_1-virtual-0
+Adapter: Virtual device
+temp1:        +47.0°C  
+
+nct6798-isa-02a0
+Adapter: ISA adapter
+in0:                     1.19 V  (min =  +0.00 V, max =  +1.74 V)
+in1:                     1.69 V  (min =  +0.00 V, max =  +0.00 V)  ALARM
+in2:                     3.46 V  (min =  +0.00 V, max =  +0.00 V)  ALARM
+in3:                     3.34 V  (min =  +0.00 V, max =  +0.00 V)  ALARM
+in4:                   984.00 mV (min =  +0.00 V, max =  +0.00 V)  ALARM
+in5:                     1.06 V  (min =  +0.00 V, max =  +0.00 V)
+in6:                     1.38 V  (min =  +0.00 V, max =  +0.00 V)  ALARM
+in7:                     3.46 V  (min =  +0.00 V, max =  +0.00 V)  ALARM
+in8:                     3.18 V  (min =  +0.00 V, max =  +0.00 V)  ALARM
+in9:                     1.06 V  (min =  +0.00 V, max =  +0.00 V)  ALARM
+in10:                    1.31 V  (min =  +0.00 V, max =  +0.00 V)  ALARM
+in11:                    1.28 V  (min =  +0.00 V, max =  +0.00 V)  ALARM
+in12:                  896.00 mV (min =  +0.00 V, max =  +0.00 V)  ALARM
+in13:                    1.27 V  (min =  +0.00 V, max =  +0.00 V)  ALARM
+in14:                    1.69 V  (min =  +0.00 V, max =  +0.00 V)  ALARM
+fan1:                  1057 RPM  (min =    0 RPM)
+fan2:                     0 RPM  (min =    0 RPM)
+fan3:                     0 RPM  (min =    0 RPM)
+fan4:                     0 RPM  (min =    0 RPM)
+fan5:                     0 RPM  (min =    0 RPM)
+fan6:                     0 RPM  (min =    0 RPM)
+fan7:                     0 RPM  (min =    0 RPM)
+SYSTIN:                 +33.0°C  (high = +80.0°C, hyst = +75.0°C)
+                                 (crit = +100.0°C)  sensor = thermistor
+--- pp_dpm_sclk ---
+0: 300Mhz 
+1: 600Mhz 
+2: 900Mhz 
+3: 1145Mhz 
+4: 1215Mhz *
+5: 1257Mhz 
+6: 1300Mhz 
+7: 1366Mhz 
+--- hwmon files ---
+device
+fan1_enable
+fan1_input
+fan1_max
+fan1_min
+fan1_target
+freq1_input
+freq1_label
+freq2_input
+freq2_label
+in0_input
+in0_label
+name
+power
+power1_cap
+power1_cap_default
+power1_cap_max
+power1_cap_min
+power1_input
+power1_label
+pwm1
+pwm1_enable
+pwm1_max
+pwm1_min
+subsystem
+temp1_crit
+temp1_crit_hyst
+temp1_input
+temp1_label
+uevent

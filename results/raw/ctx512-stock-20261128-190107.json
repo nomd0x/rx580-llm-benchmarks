@@ -1,0 +1,80 @@
+{
+  "meta": {
+    "gpu": "AMD Radeon RX 580 8GB (Polaris 20, RADV)",
+    "model": "Mellum2.1-12B-A2.5B-Thinking",
+    "quantization": "Q4_K_M",
+    "backend": "stock",
+    "backend_version": "b12823 (1.1.0-dev, 3ab385146)",
+    "context_capacity": "512",
+    "gpu_layers": "99 (ncmoe=3)",
+    "spec": "none",
+    "cmd": "llama-server -m /home/nomad/.lmstudio/models/JetBrains/Mellum2.1-12B-A2.5B-Thinking-GGUF/Mellum2.1-12B-A2.5B-Thinking-Q4_K_M.gguf -ngl 99 -c 512 --device Vulkan0 --jinja --parallel 1 -b 512 -ub 512 -t 6 -ncmoe 3 -ctk f16 -ctv f16 --host 127.0.0.1 --port 8097"
+  },
+  "target": 384,
+  "gen": 128,
+  "reps": 1,
+  "prompt_tokens_verified": 384,
+  "runs": [
+    {
+      "pp_tokens_sec": 361.119130756159,
+      "tg_tokens_sec": 39.78276729555808,
+      "prompt_tokens": 384,
+      "generated_tokens": 128,
+      "prefill_ms": 1063.361,
+      "decode_ms": 3192.337,
+      "ttft_ms": 1064.4774436950684,
+      "wall_s": 4.25697922706604,
+      "peak_vram_mb": 7736.37109375,
+      "peak_ram_mb": 1130.01953125,
+      "power_w": 155.859,
+      "temperature_c": 63.0,
+      "gpu_busy_pct": 100.0,
+      "repetition": 0,
+      "warmup": false
+    }
+  ],
+  "summary": {
+    "pp_tokens_sec": {
+      "median": 361.119130756159,
+      "min": 361.119130756159,
+      "max": 361.119130756159,
+      "n": 1
+    },
+    "tg_tokens_sec": {
+      "median": 39.78276729555808,
+      "min": 39.78276729555808,
+      "max": 39.78276729555808,
+      "n": 1
+    },
+    "ttft_ms": {
+      "median": 1064.4774436950684,
+      "min": 1064.4774436950684,
+      "max": 1064.4774436950684,
+      "n": 1
+    },
+    "peak_vram_mb": {
+      "median": 7736.37109375,
+      "min": 7736.37109375,
+      "max": 7736.37109375,
+      "n": 1
+    },
+    "peak_ram_mb": {
+      "median": 1130.01953125,
+      "min": 1130.01953125,
+      "max": 1130.01953125,
+      "n": 1
+    },
+    "power_w": {
+      "median": 155.859,
+      "min": 155.859,
+      "max": 155.859,
+      "n": 1
+    },
+    "temperature_c": {
+      "median": 63.0,
+      "min": 63.0,
+      "max": 63.0,
+      "n": 1
+    }
+  }
+}

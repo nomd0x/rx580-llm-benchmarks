@@ -1,0 +1,165 @@
+{
+  "meta": {
+    "gpu": "AMD Radeon RX 580 8GB (Polaris 20, RADV)",
+    "model": "Mellum2.1-12B-A2.5B-Thinking",
+    "quantization": "Q4_K_M",
+    "backend": "stock",
+    "backend_version": "b12823 (1.1.0-dev, 3ab385146)",
+    "context_capacity": "4096",
+    "gpu_layers": "99 (ncmoe=3)",
+    "spec": "none",
+    "cmd": "llama-server -m /home/nomad/.lmstudio/models/JetBrains/Mellum2.1-12B-A2.5B-Thinking-GGUF/Mellum2.1-12B-A2.5B-Thinking-Q4_K_M.gguf -ngl 99 -c 4096 --device Vulkan0 --jinja --parallel 1 -b 512 -ub 512 -t 6 -ncmoe 3 -ctk f16 -ctv f16 --host 127.0.0.1 --port 8097"
+  },
+  "target": 3968,
+  "gen": 128,
+  "reps": 5,
+  "prompt_tokens_verified": 3967,
+  "runs": [
+    {
+      "pp_tokens_sec": 373.6935562118193,
+      "tg_tokens_sec": 38.2718021197154,
+      "prompt_tokens": 3967,
+      "generated_tokens": 128,
+      "prefill_ms": 10615.65,
+      "decode_ms": 3318.37,
+      "ttft_ms": 10621.33002281189,
+      "wall_s": 13.939918994903564,
+      "peak_vram_mb": 7907.4453125,
+      "peak_ram_mb": 1205.83984375,
+      "power_w": 160.473,
+      "temperature_c": 70.0,
+      "gpu_busy_pct": 100.0,
+      "repetition": -1,
+      "warmup": true
+    },
+    {
+      "pp_tokens_sec": 375.13853742307157,
+      "tg_tokens_sec": 38.151233291186735,
+      "prompt_tokens": 3967,
+      "generated_tokens": 128,
+      "prefill_ms": 10574.76,
+      "decode_ms": 3328.857,
+      "ttft_ms": 10580.318689346313,
+      "wall_s": 13.9094820022583,
+      "peak_vram_mb": 7937.8984375,
+      "peak_ram_mb": 1205.99609375,
+      "power_w": 164.027,
+      "temperature_c": 72.0,
+      "gpu_busy_pct": 100.0,
+      "repetition": 0,
+      "warmup": false
+    },
+    {
+      "pp_tokens_sec": 374.7504891027622,
+      "tg_tokens_sec": 38.29058757057377,
+      "prompt_tokens": 3967,
+      "generated_tokens": 128,
+      "prefill_ms": 10585.71,
+      "decode_ms": 3316.742,
+      "ttft_ms": 10591.27688407898,
+      "wall_s": 13.90841031074524,
+      "peak_vram_mb": 7908.98046875,
+      "peak_ram_mb": 1206.08203125,
+      "power_w": 164.035,
+      "temperature_c": 74.0,
+      "gpu_busy_pct": 100.0,
+      "repetition": 1,
+      "warmup": false
+    },
+    {
+      "pp_tokens_sec": 374.0423474018955,
+      "tg_tokens_sec": 38.54445222415147,
+      "prompt_tokens": 3967,
+      "generated_tokens": 128,
+      "prefill_ms": 10605.751,
+      "decode_ms": 3294.897,
+      "ttft_ms": 10611.472129821777,
+      "wall_s": 13.906569004058838,
+      "peak_vram_mb": 7842.75,
+      "peak_ram_mb": 1206.18359375,
+      "power_w": 163.648,
+      "temperature_c": 75.0,
+      "gpu_busy_pct": 100.0,
+      "repetition": 2,
+      "warmup": false
+    },
+    {
+      "pp_tokens_sec": 373.0185095978217,
+      "tg_tokens_sec": 38.321216888733595,
+      "prompt_tokens": 3967,
+      "generated_tokens": 128,
+      "prefill_ms": 10634.861,
+      "decode_ms": 3314.091,
+      "ttft_ms": 10640.542984008789,
+      "wall_s": 13.954803943634033,
+      "peak_vram_mb": 7842.75,
+      "peak_ram_mb": 1206.28125,
+      "power_w": 163.637,
+      "temperature_c": 77.0,
+      "gpu_busy_pct": 100.0,
+      "repetition": 3,
+      "warmup": false
+    },
+    {
+      "pp_tokens_sec": 372.2093330810029,
+      "tg_tokens_sec": 38.29349704054589,
+      "prompt_tokens": 3967,
+      "generated_tokens": 128,
+      "prefill_ms": 10657.981,
+      "decode_ms": 3316.49,
+      "ttft_ms": 10663.538932800293,
+      "wall_s": 13.9802405834198,
+      "peak_vram_mb": 7846.16796875,
+      "peak_ram_mb": 1206.3046875,
+      "power_w": 163.762,
+      "temperature_c": 79.0,
+      "gpu_busy_pct": 100.0,
+      "repetition": 4,
+      "warmup": false
+    }
+  ],
+  "summary": {
+    "pp_tokens_sec": {
+      "median": 374.0423474018955,
+      "min": 372.2093330810029,
+      "max": 375.13853742307157,
+      "n": 5
+    },
+    "tg_tokens_sec": {
+      "median": 38.29349704054589,
+      "min": 38.151233291186735,
+      "max": 38.54445222415147,
+      "n": 5
+    },
+    "ttft_ms": {
+      "median": 10611.472129821777,
+      "min": 10580.318689346313,
+      "max": 10663.538932800293,
+      "n": 5
+    },
+    "peak_vram_mb": {
+      "median": 7846.16796875,
+      "min": 7842.75,
+      "max": 7937.8984375,
+      "n": 5
+    },
+    "peak_ram_mb": {
+      "median": 1206.18359375,
+      "min": 1205.99609375,
+      "max": 1206.3046875,
+      "n": 5
+    },
+    "power_w": {
+      "median": 163.762,
+      "min": 163.637,
+      "max": 164.035,
+      "n": 5
+    },
+    "temperature_c": {
+      "median": 75.0,
+      "min": 72.0,
+      "max": 79.0,
+      "n": 5
+    }
+  }
+}

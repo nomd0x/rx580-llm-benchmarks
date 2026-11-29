@@ -1,0 +1,20 @@
+0.00.044.743 I srv  llama_server: initializing ...
+0.00.044.754 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.046.438 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.048.151 I srv    load_model: loading model '/home/nomad/.lmstudio/models/JetBrains/Mellum2.1-12B-A2.5B-Thinking-GGUF/Mellum2.1-12B-A2.5B-Thinking-Q4_K_M.gguf'
+0.00.220.108 W common_fit_params: failed to fit params to free device memory: n_gpu_layers already set by user to 99, abort
+0.00.331.615 W llama_model_loader: tensor overrides to CPU are used with mmap enabled - consider using --load-mode none for better performance
+0.02.604.856 I cmn          init: llama threadpool init, n_threads = 6
+0.02.679.195 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 512, kv_unified = 'false'
+0.02.683.666 I srv  server_run_i: model loaded
+0.02.683.922 I srv  server_on_li: listening on http://127.0.0.1:8097
+0.03.121.636 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+0.03.121.664 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+0.07.203.928 I slot print_timing: id  0 | task 0 | n_gen =    121, tg =  39.75 t/s, tg_3s =  40.08 t/s
+0.07.377.396 I slot print_timing: id  0 | task 0 | prompt eval time =    1063.36 ms /   384 tokens (    2.77 ms per token,   361.12 tokens per second)
+0.07.377.398 I slot print_timing: id  0 | task 0 |        eval time =    3192.34 ms /   128 tokens (   25.14 ms per token,    39.78 tokens per second)
+0.07.377.399 I slot print_timing: id  0 | task 0 |       total time =    4255.70 ms /   512 tokens
+0.07.377.402 I slot print_timing: id  0 | task 0 |    graphs reused =        127
+0.07.377.402 I slot print_timing: id  0 | task 0 |   graph reallocs =          0    /     0        (same size) / (changed size)
+0.07.377.506 I slot      release: id  0 | task 0 | stop processing: n_tokens = 511, truncated = 1
+0.07.635.911 I srv    operator(): operator(): cleaning up before exit...

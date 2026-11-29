@@ -1,0 +1,13 @@
+== amdgpu events 19:04-19:16 ==
+Nov 28 19:15:59 main-pc kernel: amdgpu 0000:01:00.0: ring comp_1.1.0 timeout, signaled seq=133214, emitted seq=133216
+Nov 28 19:15:59 main-pc kernel: amdgpu 0000:01:00.0: GPU reset begin!. Source:  1
+Nov 28 19:15:59 main-pc kernel: amdgpu 0000:01:00.0: device lost from bus!
+Nov 28 19:15:59 main-pc kernel: amdgpu 0000:01:00.0: GPU reset end with ret = -19
+Nov 28 19:15:59 main-pc kernel: amdgpu 0000:01:00.0: GPU Recovery Failed: -19
+Nov 28 19:15:59 main-pc kernel: amdgpu 0000:01:00.0: Dumping IP State
+Nov 28 19:15:59 main-pc kernel: amdgpu 0000:01:00.0: Dumping IP State Completed
+Nov 28 19:15:59 main-pc kernel: amdgpu 0000:01:00.0: ring sdma1 timeout, signaled seq=224047, emitted seq=224049
+Nov 28 19:15:59 main-pc kernel: amdgpu 0000:01:00.0: GPU reset begin!. Source:  1
+Nov 28 19:15:59 main-pc kernel: amdgpu 0000:01:00.0: device lost from bus!
+Nov 28 19:15:59 main-pc kernel: amdgpu 0000:01:00.0: GPU reset end with ret = -19
+Nov 28 19:15:59 main-pc kernel: amdgpu 0000:01:00.0: GPU Recovery Failed: -19

@@ -1,0 +1,50 @@
+0.00.059.527 I srv  llama_server: initializing ...
+0.00.059.538 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.060.711 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.062.165 I srv    load_model: loading model '/home/nomad/.lmstudio/models/JetBrains/Mellum2.1-12B-A2.5B-Thinking-GGUF/Mellum2.1-12B-A2.5B-Thinking-Q4_K_M.gguf'
+0.00.228.020 W common_fit_params: failed to fit params to free device memory: n_gpu_layers already set by user to 99, abort
+0.00.339.818 W llama_model_loader: tensor overrides to CPU are used with mmap enabled - consider using --load-mode none for better performance
+0.02.611.601 I cmn          init: llama threadpool init, n_threads = 6
+0.02.687.586 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 4096, kv_unified = 'false'
+0.02.691.959 I srv  server_run_i: model loaded
+0.02.692.200 I srv  server_on_li: listening on http://127.0.0.1:8097
+0.03.189.146 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+0.03.189.182 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+0.06.828.523 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   1536, progress = 0.39, t =   3.64 s / 422.06 tokens per second
+0.08.182.741 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   2048, progress = 0.52, t =   4.99 s / 410.13 tokens per second
+0.09.557.964 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   2560, progress = 0.65, t =   6.37 s / 401.96 tokens per second
+0.10.936.764 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   3072, progress = 0.77, t =   7.75 s / 396.51 tokens per second
+0.12.119.766 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   3455, progress = 0.87, t =   8.93 s / 386.87 tokens per second
+0.13.554.887 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   3963, progress = 1.00, t =  10.37 s / 382.32 tokens per second
+0.16.789.254 I slot print_timing: id  0 | task 0 | n_gen =    116, tg =  38.30 t/s, tg_3s =  38.63 t/s
+0.17.100.435 I slot print_timing: id  0 | task 0 | prompt eval time =   10597.44 ms /  3967 tokens (    2.67 ms per token,   374.34 tokens per second)
+0.17.100.438 I slot print_timing: id  0 | task 0 |        eval time =    3313.77 ms /   128 tokens (   26.09 ms per token,    38.32 tokens per second)
+0.17.100.438 I slot print_timing: id  0 | task 0 |       total time =   13911.22 ms /  4095 tokens
+0.17.100.443 I slot print_timing: id  0 | task 0 |    graphs reused =        127
+0.17.100.444 I slot print_timing: id  0 | task 0 |   graph reallocs =          6    /     0        (same size) / (changed size)
+0.17.100.586 I slot      release: id  0 | task 0 | stop processing: n_tokens = 4094, truncated = 0
+0.17.198.972 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 0.969
+0.17.199.002 I slot launch_slot_: id  0 | task 137 | processing task, is_child = 0
+0.20.814.108 I slot print_timing: id  0 | task 137 | prompt processing, n_tokens =   1536, progress = 0.39, t =   3.62 s / 424.89 tokens per second
+0.22.162.942 I slot print_timing: id  0 | task 137 | prompt processing, n_tokens =   2048, progress = 0.52, t =   4.96 s / 412.58 tokens per second
+0.23.535.926 I slot print_timing: id  0 | task 137 | prompt processing, n_tokens =   2560, progress = 0.65, t =   6.34 s / 403.98 tokens per second
+0.24.910.206 I slot print_timing: id  0 | task 137 | prompt processing, n_tokens =   3072, progress = 0.77, t =   7.71 s / 398.38 tokens per second
+0.26.091.896 I slot print_timing: id  0 | task 137 | prompt processing, n_tokens =   3455, progress = 0.87, t =   8.89 s / 388.51 tokens per second
+0.27.514.638 I slot print_timing: id  0 | task 137 | prompt processing, n_tokens =   3963, progress = 1.00, t =  10.32 s / 384.17 tokens per second
+0.30.747.028 I slot print_timing: id  0 | task 137 | n_gen =    116, tg =  38.32 t/s, tg_3s =  38.66 t/s
+0.31.056.970 I slot print_timing: id  0 | task 137 | prompt eval time =   10547.16 ms /  3967 tokens (    2.66 ms per token,   376.12 tokens per second)
+0.31.056.973 I slot print_timing: id  0 | task 137 |        eval time =    3310.78 ms /   128 tokens (   26.07 ms per token,    38.36 tokens per second)
+0.31.056.973 I slot print_timing: id  0 | task 137 |       total time =   13857.94 ms /  4095 tokens
+0.31.056.975 I slot print_timing: id  0 | task 137 |    graphs reused =        253
+0.31.056.975 I slot print_timing: id  0 | task 137 |   graph reallocs =         12    /     0        (same size) / (changed size)
+0.31.057.092 I slot      release: id  0 | task 137 | stop processing: n_tokens = 4094, truncated = 0
+0.31.208.273 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 0.969
+0.31.208.304 I slot launch_slot_: id  0 | task 274 | processing task, is_child = 0
+0.34.821.016 I slot print_timing: id  0 | task 274 | prompt processing, n_tokens =   1536, progress = 0.39, t =   3.61 s / 425.17 tokens per second
+0.36.171.650 I slot print_timing: id  0 | task 274 | prompt processing, n_tokens =   2048, progress = 0.52, t =   4.96 s / 412.63 tokens per second
+0.37.547.251 I slot print_timing: id  0 | task 274 | prompt processing, n_tokens =   2560, progress = 0.65, t =   6.34 s / 403.86 tokens per second
+0.38.925.943 I slot print_timing: id  0 | task 274 | prompt processing, n_tokens =   3072, progress = 0.77, t =   7.72 s / 398.05 tokens per second
+0.40.105.959 I slot print_timing: id  0 | task 274 | prompt processing, n_tokens =   3455, progress = 0.87, t =   8.90 s / 388.31 tokens per second
+0.41.537.188 I slot print_timing: id  0 | task 274 | prompt processing, n_tokens =   3963, progress = 1.00, t =  10.33 s / 383.68 tokens per second
+0.44.768.433 I slot print_timing: id  0 | task 274 | n_gen =    116, tg =  38.32 t/s, tg_3s =  38.65 t/s
+Received second interrupt, terminating immediately.

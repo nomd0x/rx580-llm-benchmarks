@@ -1,0 +1,34 @@
+########## OFFICIAL 4096 (chatbot) — stock ##########
+backend : stock (b12823 (1.1.0-dev, 3ab385146))
+model   : /home/nomad/.lmstudio/models/JetBrains/Mellum2.1-12B-A2.5B-Thinking-GGUF/Mellum2.1-12B-A2.5B-Thinking-Q4_K_M.gguf
+ctx     : 4096 capacity, 3968 populated, 128 generated
+cmd     : llama-b12823/llama-server -m /home/nomad/.lmstudio/models/JetBrains/Mellum2.1-12B-A2.5B-Thinking-GGUF/Mellum2.1-12B-A2.5B-Thinking-Q4_K_M.gguf -ngl 99 -c 4096 --device Vulkan0 --jinja --parallel 1 -b 512 -ub 512 -t 6 -ncmoe 3 -ctk f16 -ctv f16 --host 127.0.0.1 --port 8097
+loading... up
+runtime n_ctx = 4096
+prompt verified at 3967 tokens (target 3968)
+warmup: pp=373.69 t/s  tg=38.27 t/s  prefill=3967tok/10.6s  vram=7907MiB ram=1206MiB gpu=100.0% 70.0C 160.473W
+rep 1/5: pp=375.14 t/s  tg=38.15 t/s  prefill=3967tok/10.6s  vram=7938MiB ram=1206MiB gpu=100.0% 72.0C 164.027W
+rep 2/5: pp=374.75 t/s  tg=38.29 t/s  prefill=3967tok/10.6s  vram=7909MiB ram=1206MiB gpu=100.0% 74.0C 164.035W
+rep 3/5: pp=374.04 t/s  tg=38.54 t/s  prefill=3967tok/10.6s  vram=7843MiB ram=1206MiB gpu=100.0% 75.0C 163.648W
+rep 4/5: pp=373.02 t/s  tg=38.32 t/s  prefill=3967tok/10.6s  vram=7843MiB ram=1206MiB gpu=100.0% 77.0C 163.637W
+rep 5/5: pp=372.21 t/s  tg=38.29 t/s  prefill=3967tok/10.7s  vram=7846MiB ram=1206MiB gpu=100.0% 79.0C 163.762W
+
+== median / min / max ==
+pp_tokens_sec      374.04     372.21     375.14
+tg_tokens_sec       38.29      38.15      38.54
+ttft_ms          10611.47   10580.32   10663.54
+peak_vram_mb      7846.17    7842.75    7937.90
+peak_ram_mb       1206.18    1206.00    1206.30
+power_w            163.76     163.64     164.03
+temperature_c       75.00      72.00      79.00
+raw -> results/raw/ctx4096-stock-20261128-190236.json
+csv  -> results/benchmark_results.csv (+5 rows)
+server log: results/raw/ctx4096-stock-20261128-190236-server.log
+########## OFFICIAL 65536 (agent) — stock ##########
+backend : stock (b12823 (1.1.0-dev, 3ab385146))
+model   : /home/nomad/.lmstudio/models/JetBrains/Mellum2.1-12B-A2.5B-Thinking-GGUF/Mellum2.1-12B-A2.5B-Thinking-Q4_K_M.gguf
+ctx     : 65536 capacity, 65408 populated, 128 generated
+cmd     : llama-b12823/llama-server -m /home/nomad/.lmstudio/models/JetBrains/Mellum2.1-12B-A2.5B-Thinking-GGUF/Mellum2.1-12B-A2.5B-Thinking-Q4_K_M.gguf -ngl 99 -c 65536 --device Vulkan0 --jinja --parallel 1 -b 512 -ub 512 -t 6 -ncmoe 3 -ctk f16 -ctv f16 --host 127.0.0.1 --port 8097
+loading.... up
+runtime n_ctx = 65536
+prompt verified at 65407 tokens (target 65408)
